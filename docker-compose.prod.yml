@@ -1,0 +1,19 @@
+# Docker Compose for production deployment
+version: '3.8'
+
+services:
+  # Production app service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: kafka-graphql-practice-app-prod
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DB_SYNCHRONIZE: false
+      DB_LOGGING: false
+      # Override other environment variables as needed for production
+    # Remove volume mounts for production
+    # Add any production-specific configurations

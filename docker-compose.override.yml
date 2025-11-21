@@ -1,0 +1,16 @@
+# Docker Compose override for development
+# This file is automatically loaded when running docker-compose commands
+version: '3.8'
+
+services:
+  # Override app service for development
+  app:
+    build:
+      target: development
+    environment:
+      NODE_ENV: development
+      DB_LOGGING: true
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: ["pnpm", "start:dev"]
